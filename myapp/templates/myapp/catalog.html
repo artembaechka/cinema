@@ -1,0 +1,59 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Каталог - КиноПульс{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <p class="eyebrow">Каталог</p>
+    <h1>Фильмы и сериалы</h1>
+    <p>Ищите контент по названию, жанру и типу. Покупка доступна после входа.</p>
+</section>
+
+<section class="filters">
+    <form method="get">
+        <label>
+            Поиск
+            <input type="search" name="search" value="{{ search }}" placeholder="Название или описание">
+        </label>
+        <label>
+            Тип
+            <select name="type">
+                <option value="">Все</option>
+                {% for value, label in content_types %}
+                    <option value="{{ value }}" {% if selected_type == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Жанр
+            <select name="genre">
+                <option value="">Все</option>
+                {% for value, label in genres %}
+                    <option value="{{ value }}" {% if selected_genre == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Сортировка
+            <select name="sort">
+                <option value="">По новизне</option>
+                <option value="title" {% if sort == "title" %}selected{% endif %}>По названию</option>
+                <option value="year" {% if sort == "year" %}selected{% endif %}>По году</option>
+                <option value="price" {% if sort == "price" %}selected{% endif %}>По цене</option>
+            </select>
+        </label>
+        <button class="button primary" type="submit">Применить</button>
+        <a class="button light" href="{% url 'catalog' %}">Сбросить</a>
+    </form>
+</section>
+
+<section class="section">
+    <div class="movie-grid">
+        {% for movie in movies %}
+            {% include "myapp/includes/movie_card.html" %}
+        {% empty %}
+            <p class="empty">По выбранным фильтрам ничего не найдено.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

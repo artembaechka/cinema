@@ -1,0 +1,18 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Пополнение баланса - КиноПульс{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="form-card">
+        <p class="eyebrow">Внутренний счет</p>
+        <h1>Пополнить баланс</h1>
+        <p class="form-note">Это учебный баланс без реальной оплаты.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button primary full" type="submit">Пополнить</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

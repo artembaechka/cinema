@@ -1,0 +1,96 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Главная - КиноПульс{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">Онлайн-кинотеатр</p>
+        <h1>Фильмы, сериалы и анонсы в одном школьном Django-проекте</h1>
+        <p>
+            Выбирайте контент, пополняйте внутренний баланс и покупайте право на просмотр.
+            Гости видят витрину, а авторизованные пользователи получают личный кабинет.
+        </p>
+        <div class="hero-actions">
+            {% if user.is_authenticated %}
+                <a class="button primary" href="{% url 'catalog' %}">Перейти в каталог</a>
+            {% else %}
+                <a class="button primary" href="{% url 'login' %}">Войти</a>
+                <a class="button ghost" href="{% url 'register' %}">Создать аккаунт</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="hero-card">
+        <span>Баланс</span>
+        <strong>Покупка доступа</strong>
+        <p>Права на просмотр сохраняются в истории покупок.</p>
+    </div>
+</section>
+
+{% if announcements %}
+<section class="section">
+    <div class="section-heading">
+        <h2>Анонсы</h2>
+        <p>Новости и ближайшие премьеры.</p>
+    </div>
+    <div class="announcement-grid">
+        {% for announcement in announcements %}
+            <article class="announcement-card">
+                {% if announcement.image %}
+                    <img src="{{ announcement.image.url }}" alt="{{ announcement.title }}">
+                {% endif %}
+                <div>
+                    <h3>{{ announcement.title }}</h3>
+                    <p>{{ announcement.text|truncatewords:24 }}</p>
+                    {% if announcement.movie and user.is_authenticated %}
+                        <a href="{{ announcement.movie.get_absolute_url }}">Подробнее</a>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if recommended %}
+<section class="section">
+    <div class="section-heading">
+        <h2>Рекомендации</h2>
+        <p>Подборка от администрации кинотеатра.</p>
+    </div>
+    <div class="movie-grid">
+        {% for movie in recommended %}
+            {% include "myapp/includes/movie_card.html" %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if upcoming %}
+<section class="section soft">
+    <div class="section-heading">
+        <h2>Скоро и в анонсах</h2>
+        <p>Контент, который отмечен как анонс.</p>
+    </div>
+    <div class="movie-grid compact">
+        {% for movie in upcoming %}
+            {% include "myapp/includes/movie_card.html" %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="section">
+    <div class="section-heading">
+        <h2>Новинки каталога</h2>
+        <p>Последние добавленные фильмы и сериалы.</p>
+    </div>
+    <div class="movie-grid">
+        {% for movie in latest %}
+            {% include "myapp/includes/movie_card.html" %}
+        {% empty %}
+            <p class="empty">Пока в каталоге ничего нет. Добавьте фильмы через админку.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

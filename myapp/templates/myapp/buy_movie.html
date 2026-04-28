@@ -1,0 +1,26 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Покупка - {{ movie.title }}{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="form-card">
+        <p class="eyebrow">Подтверждение покупки</p>
+        <h1>{{ movie.title }}</h1>
+        <p class="lead">После покупки доступ сохранится в личном кабинете.</p>
+        <div class="checkout-box">
+            <span>Цена</span>
+            <strong>{{ movie.price }} ₽</strong>
+        </div>
+        <div class="checkout-box muted">
+            <span>Ваш баланс</span>
+            <strong>{{ profile.balance }} ₽</strong>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <button class="button primary full" type="submit">Купить доступ</button>
+        </form>
+        <a class="button light full" href="{{ movie.get_absolute_url }}">Назад</a>
+    </div>
+</section>
+{% endblock %}

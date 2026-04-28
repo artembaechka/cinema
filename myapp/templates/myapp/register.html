@@ -1,0 +1,18 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Регистрация - КиноПульс{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="form-card">
+        <p class="eyebrow">Новый аккаунт</p>
+        <h1>Регистрация</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button primary full" type="submit">Зарегистрироваться</button>
+        </form>
+        <p class="form-note">Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+    </div>
+</section>
+{% endblock %}

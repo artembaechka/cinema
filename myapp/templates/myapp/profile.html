@@ -1,0 +1,47 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Личный кабинет - КиноПульс{% endblock %}
+
+{% block content %}
+<section class="profile-layout">
+    <aside class="profile-card">
+        {% if profile.avatar %}
+            <img class="avatar" src="{{ profile.avatar.url }}" alt="{{ user.username }}">
+        {% else %}
+            <div class="avatar placeholder">{{ user.username|slice:":1"|upper }}</div>
+        {% endif %}
+        <h1>{{ user.username }}</h1>
+        <p>{{ user.email|default:"Email не указан" }}</p>
+        <div class="balance">
+            <span>Баланс</span>
+            <strong>{{ profile.balance }} ₽</strong>
+        </div>
+        <a class="button primary full" href="{% url 'top_up_balance' %}">Пополнить баланс</a>
+        <a class="button light full" href="{% url 'edit_profile' %}">Редактировать профиль</a>
+    </aside>
+
+    <section class="profile-main">
+        <div class="section-heading">
+            <h2>Мои покупки</h2>
+            <p>Купленные фильмы и сериалы доступны для просмотра.</p>
+        </div>
+        <div class="purchase-list">
+            {% for purchase in purchases %}
+                <article class="purchase-card">
+                    <div>
+                        <strong>{{ purchase.movie.title }}</strong>
+                        <p>
+                            {{ purchase.movie.get_content_type_display }} ·
+                            {{ purchase.price }} ₽ ·
+                            {{ purchase.purchased_at|date:"d.m.Y H:i" }}
+                        </p>
+                    </div>
+                    <a class="button light" href="{{ purchase.movie.get_absolute_url }}">Открыть</a>
+                </article>
+            {% empty %}
+                <p class="empty">У вас пока нет покупок.</p>
+            {% endfor %}
+        </div>
+    </section>
+</section>
+{% endblock %}

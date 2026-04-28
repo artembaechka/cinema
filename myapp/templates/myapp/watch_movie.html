@@ -1,0 +1,22 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Просмотр - {{ movie.title }}{% endblock %}
+
+{% block content %}
+<section class="watch-page">
+    <div class="section-heading">
+        <h1>{{ movie.title }}</h1>
+        <p>Доступ разрешен, потому что контент куплен.</p>
+    </div>
+    <div class="player">
+        {% if movie.video %}
+            <video controls preload="metadata" src="{% url 'stream_movie_video' movie.pk %}"></video>
+        {% else %}
+            <div class="player-placeholder">
+                <strong>Видео не загружено</strong>
+                <p>Добавьте файл через Django Admin.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

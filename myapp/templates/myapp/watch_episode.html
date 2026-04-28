@@ -1,0 +1,22 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}{{ episode.title }} - {{ movie.title }}{% endblock %}
+
+{% block content %}
+<section class="watch-page">
+    <div class="section-heading">
+        <h1>{{ episode.title }}</h1>
+        <p>{{ movie.title }} · {{ episode.season_number }} сезон, {{ episode.episode_number }} серия</p>
+    </div>
+    <div class="player">
+        {% if episode.video %}
+            <video controls preload="metadata" src="{% url 'stream_episode_video' episode.pk %}"></video>
+        {% else %}
+            <div class="player-placeholder">
+                <strong>Видео серии не загружено</strong>
+                <p>Добавьте файл через Django Admin.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}{{ movie.title }} - КиноПульс{% endblock %}
+
+{% block content %}
+<section class="detail">
+    <div class="detail-poster poster">
+        {% if movie.poster %}
+            <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+        {% else %}
+            <span>{{ movie.title|slice:":1" }}</span>
+        {% endif %}
+    </div>
+    <div class="detail-info">
+        <p class="eyebrow">{{ movie.get_content_type_display }} · {{ movie.get_genre_display }}</p>
+        <h1>{{ movie.title }}</h1>
+        <p class="lead">{{ movie.description }}</p>
+        <div class="facts">
+            <span>Год: {{ movie.release_year }}</span>
+            <span>Цена: {{ movie.price }} ₽</span>
+            {% if movie.duration_minutes %}
+                <span>Длительность: {{ movie.duration_minutes }} мин.</span>
+            {% endif %}
+            {% if movie.content_type == "series" %}
+                <span>Сезонов: {{ movie.season_count }}</span>
+                <span>Серий: {{ movie.episode_count }}</span>
+            {% endif %}
+        </div>
+
+        {% if movie.trailer_file %}
+            <div class="trailer-box">
+                <h2>Трейлер</h2>
+                {% if movie.trailer_file %}
+                    <video class="trailer-player" controls preload="metadata" src="{% url 'stream_movie_trailer' movie.pk %}"></video>
+                {% endif %}
+
+            </div>
+        {% endif %}
+
+        <div class="detail-actions">
+            {% if user.is_authenticated %}
+                {% if has_purchase %}
+                    {% if movie.content_type == "movie" %}
+                        <a class="button primary" href="{% url 'watch_movie' movie.pk %}">Смотреть</a>
+                    {% else %}
+                        <span class="status success">Доступ к сериалу куплен</span>
+                    {% endif %}
+                {% else %}
+                    <a class="button primary" href="{% url 'buy_movie' movie.pk %}">Купить доступ</a>
+                {% endif %}
+            {% else %}
+                <a class="button primary" href="{% url 'login' %}">Войти для покупки</a>
+                <a class="button ghost" href="{% url 'register' %}">Зарегистрироваться</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% if movie.content_type == "series" %}
+<section class="section">
+    <div class="section-heading">
+        <h2>Серии</h2>
+        <p>Список эпизодов сериала.</p>
+    </div>
+    <div class="episode-list">
+        {% for episode in episodes %}
+            <article class="episode-card">
+                <div>
+                    <strong>{{ episode.season_number }} сезон, {{ episode.episode_number }} серия</strong>
+                    <h3>{{ episode.title }}</h3>
+                    <p>{{ episode.description|default:"Описание серии пока не добавлено." }}</p>
+                </div>
+                {% if has_purchase %}
+                    <a class="button light" href="{% url 'watch_episode' episode.pk %}">Смотреть</a>
+                {% else %}
+                    <span class="locked">Доступ после покупки</span>
+                {% endif %}
+            </article>
+        {% empty %}
+            <p class="empty">Серии пока не добавлены.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

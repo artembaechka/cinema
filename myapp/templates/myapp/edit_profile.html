@@ -1,0 +1,18 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Редактирование профиля - КиноПульс{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="form-card wide">
+        <p class="eyebrow">Личный кабинет</p>
+        <h1>Редактировать профиль</h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ user_form.as_p }}
+            {{ profile_form.as_p }}
+            <button class="button primary full" type="submit">Сохранить</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

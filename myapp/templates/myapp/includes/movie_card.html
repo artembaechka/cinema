@@ -1,0 +1,33 @@
+<article class="movie-card">
+    {% if user.is_authenticated %}
+        <a class="poster" href="{{ movie.get_absolute_url }}">
+    {% else %}
+        <div class="poster">
+    {% endif %}
+        {% if movie.poster %}
+            <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+        {% else %}
+            <span>{{ movie.title|slice:":1" }}</span>
+        {% endif %}
+    {% if user.is_authenticated %}
+        </a>
+    {% else %}
+        </div>
+    {% endif %}
+    <div class="movie-card-body">
+        <div class="meta-row">
+            <span>{{ movie.get_content_type_display }}</span>
+            <span>{{ movie.release_year }}</span>
+        </div>
+        {% if user.is_authenticated %}
+            <h3><a href="{{ movie.get_absolute_url }}">{{ movie.title }}</a></h3>
+        {% else %}
+            <h3>{{ movie.title }}</h3>
+        {% endif %}
+        <p>{{ movie.description|truncatewords:15 }}</p>
+        <div class="card-footer">
+            <span>{{ movie.get_genre_display }}</span>
+            <strong>{{ movie.price }} ₽</strong>
+        </div>
+    </div>
+</article>
